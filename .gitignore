@@ -1,0 +1,15 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+backend.hcl
+*.auto.tfvars
+.tfcache/
+
+# Local tooling (checkov venv, downloaded binaries)
+.venv/
+venv/
+bin/
+__pycache__/

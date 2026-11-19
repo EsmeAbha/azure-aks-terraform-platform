@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: slo-service
+  namespace: slo
+  labels:
+    app.kubernetes.io/name: slo-service
+spec:
+  type: ClusterIP # not exposed outside the cluster by this repo
+  selector:
+    app.kubernetes.io/name: slo-service
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

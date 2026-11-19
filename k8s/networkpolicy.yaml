@@ -1,0 +1,39 @@
+# Enforced by Cilium (network_policy = "cilium" in modules/aks).
+# Ingress: only from pods in this namespace, and from the managed Prometheus scraper.
+# Egress: DNS only. The app calls nothing, and the Key Vault fetch is done by the CSI driver on
+# the node, not from the pod, so it needs no egress rule here.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: slo-service
+  namespace: slo
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: slo-service
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - podSelector: {}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              rsName: ama-metrics
+      ports:
+        - port: 8000
+          protocol: TCP
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP

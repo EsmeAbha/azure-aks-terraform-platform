@@ -1,0 +1,16 @@
+# Azure Monitor managed Prometheus reads its own copy of the Prometheus Operator CRDs, under the
+# azmonitoring.coreos.com group (installed by the ama-metrics add-on). A monitoring.coreos.com
+# ServiceMonitor, as in the k8s-slo-service chart, would be ignored here.
+apiVersion: azmonitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: slo-service
+  namespace: slo
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: slo-service
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

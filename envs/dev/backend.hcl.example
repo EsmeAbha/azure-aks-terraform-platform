@@ -1,0 +1,11 @@
+# Copy to backend.hcl (gitignored) and fill in. The storage account must already exist:
+#   az group create -n rg-tfstate -l southeastasia
+#   az storage account create -n <unique> -g rg-tfstate --sku Standard_ZRS \
+#     --min-tls-version TLS1_2 --allow-blob-public-access false --allow-shared-key-access false
+#   az storage container create -n tfstate --account-name <unique> --auth-mode login
+# and you need "Storage Blob Data Contributor" on it (Entra auth, no account keys).
+resource_group_name  = "rg-tfstate"
+storage_account_name = "<unique>"
+container_name       = "tfstate"
+key                  = "aks-platform/dev.tfstate"
+use_azuread_auth     = true
