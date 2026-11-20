@@ -1,4 +1,4 @@
-# aks-platform
+# azure-aks-terraform-platform
 
 **An AKS platform where no credential exists to be stolen.** Nobody has a static kubeconfig, the registry has no password, the app has no client secret, and Log Analytics has no shared key. Every caller (a person running kubectl, a node pulling an image, a pod reading a secret, Grafana reading metrics) is an Entra ID identity holding one narrowly scoped Azure role. That's what this Terraform builds: VNet, AKS, ACR, Key Vault, managed Prometheus/Grafana and Azure Policy, in `dev` and `prod`, to host [k8s-slo-service](../k8s-slo-service) with its SLO burn-rate alerts evaluated by Azure Monitor.
 
