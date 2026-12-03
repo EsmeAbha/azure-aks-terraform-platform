@@ -1,6 +1,6 @@
 # azure-aks-terraform-platform
 
-**An AKS platform where no credential exists to be stolen.** Nobody has a static kubeconfig, the registry has no password, the app has no client secret, and Log Analytics has no shared key. Every caller (a person running kubectl, a node pulling an image, a pod reading a secret, Grafana reading metrics) is an Entra ID identity holding one narrowly scoped Azure role. That's what this Terraform builds: VNet, AKS, ACR, Key Vault, managed Prometheus/Grafana and Azure Policy, in `dev` and `prod`, to host [k8s-slo-service](../k8s-slo-service) with its SLO burn-rate alerts evaluated by Azure Monitor.
+**An AKS platform where no credential exists to be stolen.** Nobody has a static kubeconfig, the registry has no password, the app has no client secret, and Log Analytics has no shared key. Every caller (a person running kubectl, a node pulling an image, a pod reading a secret, Grafana reading metrics) is an Entra ID identity holding one narrowly scoped Azure role. That's what this Terraform builds: VNet, AKS, ACR, Key Vault, managed Prometheus/Grafana and Azure Policy, in `dev` and `prod`, to host [k8s-slo-service](https://github.com/EsmeAbha/k8s-slo-service) with its SLO burn-rate alerts evaluated by Azure Monitor.
 
 The Terraform uses azurerm **5.14** and azuread **3.10** (the current majors) on Terraform 1.17. Every module has `terraform test` suites running against mocked providers, and a script breaks 13 security properties one at a time to show each break gets caught.
 
